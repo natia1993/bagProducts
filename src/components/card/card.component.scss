@@ -1,0 +1,230 @@
+section{
+
+  display:flex;
+  justify-content: center;
+ 
+  height:auto;
+  
+  margin-top:150px;
+  margin-bottom:70px;
+  gap:80px;
+  .price{
+    font-size:25px;
+  }
+  .left{
+ img {
+  position:relative;
+  width: 500px;
+  height: 300px;
+  cursor: pointer;
+  object-fit: cover; /* ეს უზრუნველყოფს, რომ სურათი სრულად შეავსოს კონტეინერი */
+  object-position: center; /* სურათი ცენტრისკენ გაიწევს */
+  transition: transform 0.3s ease; /* მოსახერხებელი ტრანზიცია */
+}
+
+img:hover {
+  transform: scale(1.03);
+  transform-origin: center;
+  /* ხდება Zoom ცენტრიდან */
+}
+
+ overflow: hidden;
+  transition: transform 0.3s ease;
+  }
+  .right{
+    position:relative;
+    display:flex;
+    flex-direction: column;
+   
+   
+  }
+     .text{
+    display:inline-block;
+    width:430px;
+  
+    // height:30px;
+   
+  }
+ .amount{
+  font-size:18px;
+ }
+ .box{
+  display:flex;
+  margin-top:10px;
+  gap:30px;
+  font-size:18px;
+    div{
+      border:1px solid black;
+      padding:5px 10px;
+      cursor:pointer;
+    }
+ }
+ .box div.active {
+  background-color: #007bffc9; /* Blue background for active item */
+  color: white;
+  border:2px solid rgb(43, 221, 43)
+}
+.inputs{
+  width:250px;
+  height:40px;
+  cursor:pointer;
+}
+.input-box{
+  display:flex;
+  gap:10px;
+}
+ .quantityBox{
+  width:80px;
+  height:50px;
+  border:1px solid black;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  i{
+    cursor:pointer;
+  }
+  
+ }
+ .gift-card-for{
+  display: flex;
+  flex-direction: column;
+ }
+ .container-for-flex{
+  display:flex;
+  margin-top:10px;
+  flex-direction: column;
+  gap:15px;;
+ }
+ .recipient{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+ }
+
+ .input-recipient{
+  height:40px;
+ }
+ button{
+  height:40px;
+ }
+.inputs:focus{
+  outline:none;
+ }
+ .active-input{
+  background-color: rgba(135, 240, 240, 0.632);
+  border:1px solid blue;
+ }
+ .active-input:focus{
+ 
+  outline:1.5px solid rgb(0, 255, 0)
+ }
+button:nth-of-type(1) {
+  background-color: black;
+  color: white;
+  cursor:pointer;
+}
+button:nth-of-type(1):hover {
+  background-color: rgba(0, 0, 0, 0.519);
+  
+}
+button:nth-of-type(2) {
+  background-color: white;
+  color:rgba(0, 0, 0, 0.496);
+  border:1px solid black;
+}
+button:nth-of-type(2):hover{
+  color:rgba(0, 0, 0, 0.255)
+}
+.error{
+  border:1px solid  red;
+  font-size: 12px;
+}
+.fa-exclamation{
+  color:Red;
+  position:absolute;
+  top:20px;
+  right:10px;
+  cursor:pointer;
+}
+.icon-container {
+  position: relative; /* განსაზღვრავს კონტეინერის პოზიციონირებას */
+
+ /* რომ ნიშანი და ტექსტი იყოს ერთ ხაზში */
+}
+
+.error-tooltip {
+  position: absolute;
+  top: -15px; /* ტექსტის სწორი განლაგება */
+  right: 0;
+  color: red;
+  display: none; /* დაიწყო გაუჩინარებით */
+  
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 12px;
+  width: max-content;
+}
+
+.icon-container:hover .error-tooltip {
+  display: block; /* ტექსტი გამოჩნდება ჰოვერის დროს */
+}
+}
+@media (max-width:480px){
+  section{
+    flex-direction:column;
+  }
+  .left{
+    width:330px;
+  }
+ img{
+    width:100%!important;
+  }
+  .right h1{
+    font-size:20px;
+  }
+  .right{
+    p{
+     font-size:14px;
+     width:100%!important
+    }
+  }
+  .box{
+    width:100%!important;
+    gap:10px!important;
+  }
+  .input-box{
+    width:100%!important;
+    gap:10px!important;
+    input{
+      width:50%!important
+    }
+  }
+}
+@media (min-width:481px) and (max-width:768px){
+   section{
+    flex-direction:column;
+  }
+    .input-box{
+    width:100%!important;
+    gap:10px!important;
+    input{
+      width:50%!important
+    }
+  }
+  
+}
+@media (min-width:769px) and (max-width:1279px){
+     section{
+    flex-direction:column;
+  }
+    .input-box{
+    width:100%!important;
+    gap:10px!important;
+    input{
+      width:50%!important
+    }
+  }
+}

@@ -1,0 +1,182 @@
+.navbar-brand {
+  font-size: 2.9375rem !important;
+  display:flex;
+  flex-direction:column-reverse;
+  cursor:pointer;
+ 
+}
+.active{
+  color:rgba(0, 0, 0, 0.462)
+}
+.navbar{
+  position:fixed;
+  top:0;
+  z-index:1000;
+  width:100%;
+}
+.loginbtn{
+  border:none;
+  background:transparent;
+  
+}
+
+.spanchild {
+  font-size: 1.0625rem !important;
+}
+.routerLinks {
+  display: flex;
+  
+ 
+}
+ .container-fluid {
+    a {
+      font-size: 1rem !important;
+    }
+    a:hover{
+      color:rgba(0, 0, 0, 0.462);
+    }
+  }
+.cartPage{
+  position:absolute;
+  right:-10px;
+  top:0;
+  width:310px;
+   background-color: white!important;;
+  
+ 
+}
+.container-fluid{
+  display:flex;
+  justify-content: center;
+  align-items:center;
+  cursor:pointer;
+}
+.search{
+  display:flex;
+
+  .container-fluid{
+   
+    a{
+      font-size: 1rem !important;
+    }
+    input{
+      width:153px;
+      height:44px;
+      border-bottom: 1px solid black!important;
+      background: transparent;
+      border:none;
+        &:focus {
+    outline: none!important;
+   }
+    }
+  
+  }
+  
+}
+@media (max-width: 480px) {
+  .navbar-brand {
+  font-size: 1.5rem !important;
+  display:flex;
+  flex-direction:column-reverse;
+  cursor:pointer;
+  width:100%;
+  box-sizing: border-box;
+
+}
+ .navbar{
+  width:100%!important;
+  margin:0;
+  padding:0;
+   box-sizing: border-box;
+
+ }
+ .bg-body-tertiary{
+   width:100%!important;
+    box-sizing: border-box;
+ }
+  .container-fluid{
+    width:100%!important;
+     box-sizing: border-box;
+ 
+  }
+  .navbar .bg-body-tertiary{
+  
+     width:100%!important;
+      box-sizing: border-box;
+  }
+  .navbar-brand{
+width:100%!important;
+ box-sizing: border-box;
+  }
+  .spanchild{
+    width:100%!important;
+    
+  }
+  .routerLinks{
+        width:100%!important;
+      
+       .container-fluid {
+        padding: 0;
+        margin:0;
+        margin-left:2%;
+        box-sizing: border-box;;
+    a {
+      font-size: 13.5px !important;
+    }
+  
+  }
+  }
+  .routerLinks a{
+     font-size:14px;
+  }
+  .search{
+    width:100%;
+    justify-content: space-between;
+    gap:20%;
+  }
+}
+@media (min-width: 768px){
+  .navbar, .navbar * {
+  box-sizing: border-box;
+}
+  .search{
+    width:100%!important;
+    justify-content: space-between;
+    input{
+     
+      position: absolute;
+      left:10px
+    }
+  }
+  .container-fluid{
+  width: 100% !important;
+  box-sizing: border-box;
+}
+.navbar {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+ .navbar {
+    width: 100% !important;
+  }
+  .navbar .bg-body-tertiary{
+    
+    width:100%!important;
+  }
+  .routerLinks{
+    position:absolute;
+    right:20px;
+  }
+}
+  @media ((min-width: 540px) and (max-width:768px)){
+      .search{
+    width:100%!important;
+    justify-content: space-between;
+    input{
+     
+      position: absolute;
+      left:10px
+    }
+  }
+  }

@@ -1,0 +1,56 @@
+<!-- cartpage.component.html -->
+<section *ngIf="hideBag">
+  <div class="cart-container">
+    <div class="flex">
+      <p class="cart">
+        Cart <span>( items: {{ getTotalQuantity() }})</span>
+      </p>
+      <!-- Optional close button (if needed) -->
+    </div>
+    <hr>
+     
+    <div class="cart-items">
+      <div *ngFor="let item of cartItems" class="box">
+        <img class="image" [src]="item.imgBag" alt="bag" />
+        <div class="box2">
+          <div><span>{{ item.name }}</span></div>
+          <div class="price2">
+           {{ item.discountPrice ? '$' + ('14.25') : (item.isGiftCard ? '$' + item.price : '$15.00') }}
+          </div>
+          <div class="separate">
+            <div class="quantity">
+              <i (click)="decreaseQuantity(item)" class="fa-solid fa-minus"></i>
+              {{ item.quantity2 }}
+              <i (click)="increaseQuantity(item)" class="fa-solid fa-plus"></i>
+            </div>
+            <div class="price">
+              {{
+                item.discountPrice
+                  ? (14.25 * item.quantity2)
+                  : (item.isGiftCard?item.price*item.quantity2:15.0 * item.quantity2)
+                  | currency : "USD" : "symbol"
+              }}
+            </div>
+             <div (click)="deleteProduct(item.id)">
+             <i class="fa-solid fa-trash"></i>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div *ngIf="cartItems.length === 0" class="empty-cart-message">
+      <p>Your cart is empty!</p>
+       
+    </div>
+    <span class="browsing" *ngIf="cartItems.length === 0" routerLink="/shop">Continue Browsing</span>
+      <div class="total">
+        <span>Estimated Total:</span>
+        <span class="totalprice">
+          {{ getTotalPrice() | currency: 'USD' : 'symbol' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<section *ngIf="!isBag">
+<nav class="navbar bg-body-tertiary" >
+  <div>
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">
+        <span class="spanchild">Funky Printed Bags</span>
+        Tote
+      </span>
+    </div>
+  </div>
+  
+  <div class="routerLinks">
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="shop"(click)="navigateUp()" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{exact: true}">Shop</a>
+    </div>
+    <div class="container-fluid">
+      <a class="navbar-brand"   (click)="navigateToShop()">About</a>
+    </div>
+    <div class="container-fluid">
+      <a class="navbar-brand" (click)="navigateFaq()" routerLink="faq" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{exact: true}">FAQ</a>
+    </div>
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="gift-card" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{exact: true}">Gift Card</a>
+    </div>
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="contact" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{exact: true}">Contact</a>
+    </div>
+  </div>
+
+  <div class="search">
+    <div class="container-fluid" (click)="searchBag()">
+      <input type="text" placeholder="Search">
+    </div>
+    <div class="container-fluid"  >
+      <div (click)="clickLog()">
+      <button class="loginbtn"style="margin-right:30px">Log In</button>
+      </div>
+      <div (click)="onBasketClick()">
+         <i  class="fa-solid fa-cart-shopping"></i>
+      </div>
+     
+      <span>{{getTotalQuantity()}}</span>
+      <div  *ngIf="show">
+         <app-add-cart #cartRef class="cartPage" />
+        </div>
+        <div *ngIf="isClose">
+          <app-add-cart class="cartPage" />
+        </div>
+      
+    </div>
+  </div>
+</nav>
+</section>
+<section *ngIf="isBag">
+    <app-search/>
+</section>

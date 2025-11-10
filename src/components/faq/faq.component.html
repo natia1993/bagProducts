@@ -1,0 +1,73 @@
+<section class="container" id="faqSection" *ngIf="hideBag">
+   <h1>FAQ</h1>
+   <div class="frequently">
+       <p>Frequently asked questions</p>
+       <div class="search">
+           <input  (input)="searchQuestion()" 
+                   [(ngModel)]="text"
+                   type="text" 
+                   placeholder="looking for something?">
+           <i class="fa-solid fa-magnifying-glass"></i>
+       </div>
+   </div>
+   
+   <div class="questions">
+      <span 
+        (click)="generalFaq()" 
+        class="generalSpan" 
+        [ngClass]="{ 'active': isGeneral }">
+        General
+      </span>
+
+      <span 
+        (click)="settingUp()" 
+        class="settingFaq" 
+        [ngClass]="{ 'active': isSettingUp }">
+        Setting up FAQs
+      </span>
+   </div>
+
+   <!-- General FAQ section -->
+   <div *ngIf="isGeneral" class="answerContainer">
+      <div *ngFor="let faq of generalQuest" class="getanswer">
+         <div>
+             <h3 class="text">{{ faq.question }}</h3>
+             <span *ngIf="faq.isOpen">{{ faq.answer }}</span>
+         </div>
+        
+         <i (click)="toggleAnswer(faq.id)" 
+            [ngClass]="faq.isOpen ? 'fa-solid fa-caret-up' : 'fa-solid fa-caret-down'"></i>
+         </div>
+        
+   </div>
+
+   <!-- Setting up FAQ section -->
+   <div *ngIf="isSettingUp" class="answerContainer">
+      <div *ngFor="let faq of settingUpQuest" class="getanswer">
+         <div> 
+            <h3>{{ faq.question }}</h3>
+             <span *ngIf="faq.isOpen">{{faq.answer}}</span>
+          </div>
+         
+         <i (click)="toggleAnswer(faq.id)" 
+            [ngClass]="faq.isOpen ? 'fa-solid fa-caret-up' : 'fa-solid fa-caret-down'"></i>
+        
+      </div>
+   </div>
+      <div *ngIf="isFilter" class="answerContainer">
+         <span>Showing results for:{{text}}</span>
+         <p *ngIf="note" class="note">
+             <span>No FAQs found</span>
+             Try using different keywords or explore the FAQ section to find what you're looking for.</p>
+      <div *ngFor="let faq of filteredFaqs " class="getanswer">
+         <div> 
+            <h3>{{ faq.question }}</h3>
+             <span *ngIf="faq.isOpen">{{faq.answer}}</span>
+          </div>
+         
+         <i (click)="toggleAnswer(faq.id)" 
+            [ngClass]="faq.isOpen ? 'fa-solid fa-caret-up' : 'fa-solid fa-caret-down'"></i>
+        
+      </div>
+   </div>
+</section>

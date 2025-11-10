@@ -1,0 +1,99 @@
+<section *ngIf="hideBag">
+  <div>
+    <div class="contact">
+      <h1>Contact</h1>
+      <p>You're welcome to contact us with any inquiry</p>
+      <p>
+        <span>Tel: 123-456-7890</span> | <span>info@mysite.com</span>
+      </p>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" >
+      <div >
+        <label for="firstName">First Name*</label>
+        <input [ngClass]="{'click-pristine': click}"
+                type="text" 
+                id="firstName"
+               formControlName="firstName">
+        <div *ngIf="profileForm.get('firstName')?.invalid && (profileForm.get('firstName')?.touched|| click)">
+          <small class="error">First name is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label for="lastName">Last Name*</label>
+        <input  [ngClass]="{'click-pristine': click}"
+                  type="text"
+                   id="lastName" 
+                  formControlName="lastName">
+        <div *ngIf="profileForm.get('lastName')?.invalid && (profileForm.get('lastName')?.touched|| click)">
+          <small class="error">Last name is required</small>
+        </div>
+      </div>
+
+      <div>
+        <label for="email">Email*</label>
+        <input [ngClass]="{'click-pristine': click}" 
+                type="email"
+               id="email" 
+               formControlName="email">
+        <div *ngIf="profileForm.get('email')?.invalid && (profileForm.get('email')?.touched || click)">
+           <small class="error"
+                 *ngIf="profileForm.get('email')?.hasError('required')">Email is required</small>
+           <small class="error"
+                  *ngIf="profileForm.get('email')?.hasError('email')">Invalid email format</small>
+        </div>
+      </div>
+
+      <div style=" position:relative">
+        <label for="phone">Phone</label>
+       <div class="icon-container"
+       style="position:absolute; 
+              cursor:pointer;
+              top:50px; 
+              color:rgba(0, 0, 0, 0.601);
+             
+               left:10px; 
+               font-size:15px; 
+               z-index:999;
+               display:flex;
+               flex-direction: row;"
+            >
+            <i class="fa-solid fa-earth-europe" *ngIf="!parentImg"></i>
+            <img *ngIf="parentImg" style="width:30px;height:18px" [src]="parentImg" alt="">
+            <i [ngClass]="{ 'rotated': isRotated }" class="fa-solid fa-caret-down"    (click)="isPhone()"></i>
+           </div>
+        <input  type="tel" 
+                id="phone"
+                 class="telInput"
+                formControlName="phone"  >
+          <div *ngIf="profileForm.get('phone')?.touched && profileForm.get('phone')?.invalid">
+                <small class="error" *ngIf="profileForm.get('phone')?.hasError('required')">
+                        Phone is required
+                </small>
+                   <small class="error" *ngIf="profileForm.get('phone')?.hasError('invalidPhone')">
+                           Invalid phone number format
+               </small>
+          </div>
+          <section class="sec" [ngClass]="{ 'top': dropdownPosition === 'top', 'bottom': dropdownPosition === 'bottom' }">
+         <section   *ngIf="show" style="position:absolute; top:-20px;" #phoneDropdown  >
+         <app-phone-numbers  (imgChanged)="onImgChanged($event)"/>
+        </section>
+        </section>
+      </div>
+     
+
+      <div >
+         <label for="message">Message*</label>
+           
+          <textarea  id="message" 
+                formControlName="message" ></textarea>
+           <div *ngIf="profileForm.get('message')?.invalid && (profileForm.get('message')?.touched || click)">
+               <small class="error">Message is required</small>
+            </div>
+      </div>
+
+      <button type="submit" class="submit" >Submit</button>
+    </form>
+  </div>
+</section>

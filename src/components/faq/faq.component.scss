@@ -1,0 +1,276 @@
+.container{
+  height:100vh;
+   width:50vw;
+  margin: 0 auto;
+ 
+  position:relative;
+  top:200px;
+  i{
+    cursor: pointer;
+  }
+   p{
+    font-size: 24px;;
+   }
+   input{
+    border:none;
+    border-bottom: 1px solid black;
+    color:black;
+    font-weight: 700;
+   }
+   input:focus{
+    outline: none;
+   }
+   input::placeholder{
+    color:black
+   }
+  .frequently{
+    display:flex;
+    
+    gap:200px;
+ 
+  }
+  .questions{
+    display:flex;
+    gap:50px;
+   
+
+  }
+  .questions span{
+    cursor:pointer;
+  }
+ 
+  .answerContainer{
+    position: relative;
+    top:30px;
+     .getanswer{
+    display:flex;
+   align-items: center;
+    margin-top: 20px;;
+    justify-content: space-between;
+    padding:16px;
+    border:1px solid black;
+    cursor: pointer;
+
+   h3{
+    font-size:18px;
+     font-weight: 500;
+     cursor: pointer;
+    
+   }
+ 
+  }
+  }
+//  .questions{
+//   // width:230px;
+//   // border-bottom:3px solid blue;
+//  }
+
+
+
+        /* Before pseudo element for line */
+  .questions {
+  position: relative;
+  display: flex;
+  
+}
+
+.questions span {
+  position: relative;
+  cursor: pointer;
+  color:rgb(10, 117, 178);
+  font-size:14px;
+}
+
+.questions .generalSpan::after,
+.questions .settingFaq::after {
+  content: "";
+  position: absolute;
+  bottom: -5px; /* Slight space under text */
+  left: 0;
+
+  height: 2px;
+  background-color: transparent; /* Initial invisible line */
+  border-bottom: 3px solid rgb(10, 117, 178);
+  transition: transform 0.3s ease-in-out, width 0.3s ease-in-out; /* Smooth transition */
+}
+.questions .generalSpan::after{
+  width:100%;
+}
+
+.questions .generalSpan.active::after {
+  transform: translateX(100%); /* Slide effect */
+  width: 205%;
+  /* Expand the line width */
+ /* Change color when active */
+}
+
+ .note{
+  font-size:16px;
+  font-weight:600;
+  display: flex;
+  flex-direction: column;
+ }
+ }
+//  #faqSection {
+//   padding-top: 80px; /* Same height as your header */
+// }
+ @media (max-width:480px){
+   h1{
+    
+      position: absolute;
+      top:-50px;
+      left:60px;
+    }
+  .frequently{
+    display:flex;
+     width:300px;
+    position:relative;
+    left:-20%;
+
+
+    gap:100px!important;
+   
+    p{
+      font-size:13.5px;
+     display: block;
+       width: 100%;
+       position: absolute;
+        left:-60px;;
+
+    }
+    input{
+      font-size:13.5px;
+      position:absolute;
+      display:flex
+    
+    }
+  }
+  
+    
+  .search{
+    position: absolute;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    gap:0px;
+    left:200px;
+  }
+ .fa-magnifying-glass{
+        width:13px;
+        position: absolute!important;
+        z-index:1000!important;
+        left:70px;
+      }
+  
+  .questions{
+    position: absolute;
+    top:30px;;
+  }
+  .answerContainer{
+    display: flex;
+    flex-direction: column;
+    left: -55px;
+    gap:0px;
+    top:50px!important;
+ 
+   
+   
+  }
+  .text{
+    font-size:14px!important;
+    font-weight:700!important;
+  }
+   .getanswer{
+    padding:5px!important;
+    width:300px!important;
+    border:1px solid rgba(0, 0, 0, 0.251)!important
+   }
+   .getanswer{
+    div{
+      h3{
+        font-size:14px!important
+      }
+    }
+   }
+ }
+ @media (min-width:481px)and (max-width:768px){
+    h1{
+    
+      position: absolute;
+      top:0px;
+      left:60px;
+    }
+  .frequently{
+    display:flex;
+     width:100%;
+    position:relative;
+    left:0%;
+
+    top:40px;
+    gap:100px!important;
+   
+    p{
+      font-size:13.5px;
+     display: block;
+       width: 100%;
+       position: absolute;
+        left:-90px;;
+
+    }
+    input{
+      font-size:13.5px;
+      position:absolute;
+      display:flex
+    
+    }
+  }
+  
+    
+  .search{
+    position: absolute;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    gap:0px;
+    left:200px;
+    top:10px;
+  }
+ .fa-magnifying-glass{
+        width:13px;
+        position: absolute!important;
+        z-index:1000!important;
+        left:70px;
+      }
+  
+  .questions{
+    position: absolute;
+    top:80px;;
+  }
+  .answerContainer{
+    display: flex;
+    flex-direction: column;
+    left: -55px;
+    gap:0px;
+    top:100px!important;
+ 
+   
+   
+  }
+  .text{
+    font-size:14px!important;
+    font-weight:700!important;
+  }
+   .getanswer{
+    padding:5px!important;
+    width:300px!important;
+    border:1px solid rgba(0, 0, 0, 0.251)!important
+   }
+   .getanswer{
+    div{
+      h3{
+        font-size:14px!important
+      }
+    }
+   }
+  
+ }

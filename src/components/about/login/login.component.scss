@@ -1,0 +1,21 @@
+.login-wrapper {
+  width: 100%;
+  height: 100vh; /* მთელ ეკრანს დაიკავებს */
+  display: flex;
+  justify-content: center; /* ჰორიზონტალურად */
+  align-items: center;     /* ვერტიკალურად */
+  background: #f8f9fa; /* სურვილისამებრ - ღია ფონი */
+}
+
+.login-wrapper form {
+  width: 350px;     /* ფორმის ფიქსირებული ზომა */
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: relative;
+}
+button{
+  background-color: black!important;
+  border:none
+}

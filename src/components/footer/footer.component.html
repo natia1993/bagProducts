@@ -1,0 +1,66 @@
+<section class="footer" style="height:60vh; background-color: black!important;"  *ngIf="hideBag">
+  <div class="text">
+    <div class="text-content">
+      <span>Shipping & Returns</span>
+      <span>Store Policy</span>
+      <span>Payment Methods</span>
+    </div>
+    <div class="text-content">
+      <span>Contact</span>
+      <span>Tel: 123-456-7890</span>
+      <span>info@mysite.com</span>
+    </div>
+    <div class="text-content">
+      <span>Facebook</span>
+      <span>Instagram</span>
+      <span>Twitter</span>
+    </div>
+  </div>
+
+  <div class="sendEmail">
+    <span>Join our mailing list and never miss an update</span>
+    <div class="subscribe">
+      <div>
+        <label for="email">Email*</label>
+      </div>
+
+      <div class="inputButton" style="display: flex;">
+        <!-- Email Input Form -->
+        <form (ngSubmit)="subscribe()" [formGroup]="form">
+          <input 
+            type="email" 
+            formControlName="email" 
+            placeholder="Enter your email" 
+            [class.invalid]="email?.invalid && email?.touched" 
+          />
+         
+        
+
+        <!-- Email error message -->
+        <div *ngIf="email?.invalid && email?.touched">
+          <small *ngIf="email?.errors?.['required']">Email is required.</small>
+          <small *ngIf="email?.errors?.['email']">Please enter a valid email.</small>
+        </div>
+      
+    <div class="checkbox">
+      <label for="myCheckbox">Yes, Subscribe me to your newsletter*</label>  
+      <input 
+        type="checkbox" 
+        id="myCheckbox" 
+        formControlName="checkbox" 
+        [class.invalid]="checkbox?.invalid && checkbox?.touched" 
+      />
+ 
+      <!-- Checkbox error message -->
+      <div *ngIf="checkbox?.invalid && checkbox?.touched">
+        <small *ngIf="checkbox?.errors?.['requiredTrue']" style="color:red!important">You must agree to subscribe.</small>
+      </div>
+            <button style="width:200px" class="button" type="submit" >Subscribe Now</button>
+      </div>
+   
+      </form>
+    </div>
+
+    </div>
+  </div>
+</section>

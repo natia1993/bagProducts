@@ -1,0 +1,245 @@
+.footer{
+  height:50vh;
+  background-color: black;
+  color:white;
+   position:relative;
+   z-index:999;
+ 
+}
+.text{
+  display:flex;
+  justify-content: center;
+  
+  gap:200px;
+  div{
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+    margin-top: 80px;
+  }
+}
+small {
+  color: red;
+  font-size: 12px;
+}
+
+/* Style the checkbox error message */
+.checkbox {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.checkbox label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox small {
+  color: red;
+  font-size: 12px;
+}
+.sendEmail{
+  display:flex;
+ 
+  flex-direction: column;
+  
+  margin-top:80px;
+  
+  flex-direction: column;
+  align-items: center;
+  span{
+    font-size: 17px;
+    display: block;
+    width:50%;
+  }
+   .subscribe{
+     width:50%;
+    input{
+     width:300px;
+     border:none;
+     border-bottom:1px solid white;
+     background: transparent;
+      &:focus{
+      outline:none;
+    }
+    color:white
+    }
+  button {
+  width: 180px;
+  height: 50px;
+  border: 2px solid #333; /* Add a solid border with color */
+  border-radius: 8px; /* Round the corners slightly */
+  background-color: white; /* Optional: set background color */
+  color: black; /* Optional: set text color */
+  cursor: pointer; /* Makes the button clickable */
+  transition: background-color 0.3s;
+   /* Optional: smooth hover effect */
+}
+button:hover {
+  background-color: black;
+  color:white; /* Darker background on hover */
+}
+.inputButton{
+   display:flex;
+   gap:30px;
+}
+
+}
+}
+.checkbox{
+ width:50%;
+ margin-top:30px;
+}
+@media (max-width: 480px){
+  .text{
+    display:flex;
+    // flex-direction:column;
+    width:100%;
+    background-color: black;
+    gap:10%;
+
+  }
+  .footer{
+    background-color: black;
+    width:100%;
+    height:70vh;
+   
+  }
+  .sendEmail{
+    background-color: black;
+    margin-top: 0px;
+  
+    width:100%;
+     align-items: left;
+    //  margin-left:-20%;
+    margin-top:150px;
+    span{
+      display:block;
+      width:100%;
+      font-size:14px;
+    }
+    .subscribe{
+      margin-left:-20%;
+      width:80%;
+    }
+    .inputButton{
+      margin-left:10%;
+      width:100%;
+      
+    }
+  
+  }
+  
+}
+  @media (min-width: 768px) and (max-width:1025px){
+    .footer{
+      position: relative;
+      top:300px;
+      height:70vh;
+    }
+  }
+  @media(min-width:1280px) and (max-width:1300px){
+    .footer{
+      position: relative;
+      top:300px;
+      height: 70vh;;
+    }
+  }
+  @media ((min-width: 540px) and (max-width:768px)){
+     .text{
+    display:flex;
+    // flex-direction:column;
+    width:100%;
+    background-color: black;
+    gap:10%;
+
+  }
+  .footer{
+    background-color: black;
+    width:100%;
+    height:70vh;
+   
+  }
+  .sendEmail{
+    background-color: black;
+    margin-top: 0px;
+  
+    width:100%;
+     align-items: left;
+    //  margin-left:-20%;
+    margin-top:150px;
+    span{
+      display:block;
+      width:100%;
+      font-size:14px;
+    }
+    .subscribe{
+      margin-left:-20%;
+      width:80%;
+    }
+    .inputButton{
+      margin-left:10%;
+      width:100%;
+      
+    }
+  
+  }
+      .footer{
+      position: relative;
+      top:200px;
+      height: 70vh;;
+    }
+  }
+  @media (min-width:481px)and (max-width:768px){
+      .text{
+    display:flex;
+    // flex-direction:column;
+    width:100%;
+    background-color: black;
+    gap:10%;
+
+  }
+  .footer{
+    background-color: black;
+    width:100%;
+    height:70vh;
+   
+  }
+  .sendEmail{
+    background-color: black;
+    margin-top: 0px;
+  
+    width:100%;
+     align-items: left;
+    //  margin-left:-20%;
+    margin-top:150px;
+    span{
+      display:block;
+      width:100%;
+      font-size:14px;
+    }
+    .subscribe{
+      margin-left:-20%;
+      width:80%;
+    }
+    .inputButton{
+      margin-left:10%;
+      width:100%;
+      
+    }
+  
+  }
+      .footer{
+      position: relative;
+      top:200px;
+      height: 70vh;;
+    }
+  }
+  

@@ -1,0 +1,79 @@
+<section *ngIf="isAdded" >
+  <div class="cart-container" *ngIf="hideBag">
+    <div class="flex">
+      <p class="cart">
+        Cart <span>( items: {{ getTotalQuantity() }})</span>
+      </p>
+      <span (click)="isShow()"><i class="fa-solid fa-x"></i></span>
+    </div>
+    <hr class="hr">
+     <div *ngIf="cartItems.length === 0" class="empty-cart-message">
+      <p class="not">Your cart is empty!</p>
+       
+    </div>
+    <div class="cart-items">
+      <div *ngFor="let item of cartItems" class="box">
+        <img class="image" [src]="item.imgBag" alt="bag" />
+        <div class="box2">
+            <div (click)="deleteProduct(item.id)" style="position: absolute;right:0;">
+             <i class="fa-solid fa-trash"></i>
+             </div>
+          <div><span>{{ item.name }}</span></div>
+           
+          <div class="price2">
+           {{ item.discountPrice ? '$' + ('14.25') : (item.isGiftCard ? '$' + item.price : '$15.00') }}
+             
+          </div>
+           
+          <div class="seperate">
+            <div class="quantity">
+              <i (click)="decreaseQuantity(item)" class="fa-solid fa-minus"></i>
+              {{ item.quantity2 }}
+              <i (click)="increaseQuantity(item)" class="fa-solid fa-plus"></i>
+              
+            </div>
+           
+            <div class="price">
+           
+              {{
+                item.discountPrice
+                  ? (14.25 * item.quantity2)
+                  : (item.isGiftCard?item.price*item.quantity2:15.0 * item.quantity2)
+                  | currency : "USD" : "symbol"
+              }}
+           <div *ngIf="item.isGiftCard" style="margin-top:0px; margin-left:-130px; font-size:16px;">
+            <p (click)="item.showData = !item.showData" 
+               style="width:100%; cursor:pointer; font-weight:600; margin-top:10px;">
+              Show more <i class="fa fa-caret-down"></i>
+            </p>
+
+  <div *ngIf="item.showData"
+       style="margin-top:30px; margin-left:0px; font-size:15px; font-weight:400; display:flex; flex-direction:column;">
+    <span> <b> Recipient Name:</b> {{item.recipientName}}</span>
+    <span><b> Email: </b>{{item.recipientEmail}}</span>
+    <span><b> Message:</b> {{item.message}}</span>
+  </div>
+</div>
+
+            </div>
+              
+            
+            
+          </div>
+         
+        </div>
+      </div>
+    </div>
+   
+    <div class="cart-summary">
+      <div class="total">
+        <span>Estimated Total:</span>
+        <span class="totalprice">
+          {{ getTotalPrice() | currency : "USD" : "symbol" }}
+        </span>
+      </div>
+      <button class="btn" routerLink="/cartpage">View Cart</button>
+    </div>
+     
+  </div>
+</section>

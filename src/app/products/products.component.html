@@ -1,0 +1,39 @@
+<section class="parentContainer" id="shopSection" *ngIf="hideBag">
+  <div *ngFor="let product of sales">
+    <div class="card" style="width: 18rem; position: relative;"> <!-- position relative, რათა absolute სურათები არ გადაკვეთონ კონტეინერს -->
+      
+      <!-- მეორე სურათი (imgBag) გამოჩნდება, როცა მაუსი არ არის ჰოვერზე -->
+      <img 
+        [src]="product.imgBag" 
+        alt="Product Image" 
+        class="card-img-top"
+        [routerLink]="['/product', product.id]"
+        [ngClass]="{ 'hidden': isHovered(product.id) }" /> <!-- დამალულია, თუ ჰოვერია -->
+        
+      <!-- პირველი სურათი (imgCover) გამოჩნდება ჰოვერზე -->
+      <img 
+        [src]="product.imgCover" 
+        alt="Product Image" 
+        class="product-image"
+        [routerLink]="['/product', product.id]"
+        [ngClass]="{ 'hidden': !isHovered(product.id) }"
+        (mouseenter)="hoverOn(product.id)"
+        (mouseleave)="hoverOff()" />
+      
+      <div class="card-body">
+        <h5 class="card-title">I'm a Product</h5>
+        
+        <!-- ფასის არჩევა -->
+        <p *ngIf="product.discountPrice; else normalPrice">
+          <span style="text-decoration: line-through;">Price: 15</span> Price: 14.25
+        </p>
+        <ng-template #normalPrice>
+          <p>Price: $15</p>
+        </ng-template>
+         <!-- <a  class="btn">View Details</a> -->
+        <button class="btn"[routerLink]="['/product', product.id]">View Details</button>
+        
+      </div>
+    </div>
+  </div>
+</section>

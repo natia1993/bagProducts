@@ -1,0 +1,105 @@
+<section id="top-form-section" *ngIf="hideBag">
+  <div class="left">
+   
+    <img src="../../assets/e90a2a_c3de803545f340df9dd4aa88a72e0718~mv2.avif" alt="card">
+  </div>
+  
+  <div class="right">
+    <h1>eGift Card</h1>
+    <span class="price">${{cifri}}</span>
+    <p class="text">You can't go wrong with a gift card. Choose an amount and write a personalized message to make this gift your own.</p>
+<!-- ფორმა -->
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+      <span class="amount">Amount</span>
+      <div class="box">
+         @for(item of giftCardList; track $index; let i = $index){
+      <div (click)="clickItem(i)" [ngClass]="{'active': selectedIndex === i}"> 
+        ${{item.price}}
+      </div>
+    }
+    </div>
+
+      <div class="container-for-flex">
+        <span>Quantity</span>
+        <div class="quantityBox">
+          <i (click)="decreaseQuantity()" class="fa-solid fa-minus"></i> 
+                  {{quantity}} 
+          <i (click)="increaseQuantity()" class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="gift-card-for">
+          <label>Who is the gift card for?</label>
+          <div class="input-box">
+            <input type="text" 
+                   placeholder="For someone else" 
+                   class="inputs" 
+                   (click)="isClickedInput()" 
+                   [ngClass]="{'active-input': isClicked}">
+            <input type="text" 
+                   placeholder="For myself" 
+                   class="inputs" 
+                   (click)="forMyself()" 
+                   [ngClass]="{'active-input': !isClicked}">
+          </div>
+        </div>
+
+        <div *ngIf="isClicked">
+          <div class="recipient">
+           <label for="">Recipient Email*</label>
+             <div class="icon-container">
+                 <i class="fa-solid fa-exclamation" *ngIf="email.invalid && email.touched"></i>
+                 <small class="error-tooltip">Enter a valid email!</small>  <!-- Tooltip with error text -->
+            </div>
+            
+            <input type="text" 
+            class="input-recipient"
+            [(ngModel)]="recipientEmail"
+          
+            name="email" 
+            required 
+            email 
+            #email="ngModel"
+             [ngClass]="{'error': email.invalid && email.touched}"
+             >
+            
+             <!-- <div *ngIf="userForm.controls['email']?.invalid && userForm.controls['email']?.touched">
+                 <small class="error-text">Enter a valid email address, like example@email.com.</small>
+            </div> -->
+          </div>
+          <div class="recipient">
+             <label for="">Recipient Name*</label>
+            <input type="text" 
+               class="input-recipient"
+              [(ngModel)]="recipientName"
+              name="recipientName"
+              required
+               minlength="3"
+                #recipientNameModel="ngModel"
+               [ngClass]="{'error': recipientNameModel.invalid && recipientNameModel.touched}">
+         <small *ngIf="recipientNameModel.invalid && recipientNameModel.touched" class="error-tooltip">Name must be at least 3 characters long</small>
+     </div>
+          
+          <div class="recipient">
+            <label for="">Delivery date</label>
+            <input type="date" placeholder="Now">
+          </div>
+          <div class="recipient">
+  <label for="">Message*</label>
+      <textarea [(ngModel)]="message" 
+            name="message" 
+            required 
+           
+            #messageModel="ngModel"
+            [ngClass]="{'error': messageModel.invalid && messageModel.touched}"></textarea>
+             <small *ngIf="messageModel.invalid && messageModel.touched" class="error-tooltip">Message must be at least 10 characters long</small>
+        </div>
+        </div>
+
+           <button type="submit"   [disabled]="userForm.invalid" (click)="addToCart()"  >Add to Cart</button> 
+           <!-- (click)="addToCart()" -->
+          <button type="submit" [disabled]="userForm.invalid">Buy Now</button>
+      </div>
+    </form>
+    <!-- ფორმა -->
+  </div>
+</section>

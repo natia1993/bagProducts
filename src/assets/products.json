@@ -1,0 +1,76 @@
+{
+  "sales": [
+    { 
+      "id": 1,
+      "imgBag": "src/assets/images/1.1.avif",
+      "imgCover": "src/assets/images/1.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 2,
+      "imgBag": "src/assets/images/2.2.avif",
+      "imgCover": "src/assets/images/2.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 3,
+      "imgBag": "src/assets/images/3.3.avif",
+      "imgCover": "src/assets/images/3.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 4,
+      "imgBag": "src/assets/images/4.4.avif",
+      "imgCover": "src/assets/images/4.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 5,
+      "imgBag": "src/assets/images/5.5.avif",
+      "imgCover": "src/assets/images/5.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 6,
+      "imgBag": "src/assets/images/6.6.avif",
+      "imgCover": "src/assets/images/6.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 7,
+      "imgBag": "src/assets/images/7.7.avif",
+      "imgCover": "src/assets/images/7.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 8,
+      "imgBag": "src/assets/images/8.8.avif",
+      "imgCover": "src/assets/images/8.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 9,
+      "imgBag": "src/assets/images/9.9.avif",
+      "imgCover": "src/assets/images/9.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 10,
+      "imgBag": "src/assets/images/10.10.avif",
+      "imgCover": "src/assets/images/10.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 11,
+      "imgBag": "src/assets/images/11.11.avif",
+      "imgCover": "src/assets/images/11.avif",
+      "discountPrice": false
+    },
+    {
+      "id": 12,
+      "imgBag": "src/assets/images/12.12.avif",
+      "imgCover": "src/assets/images/12.avif",
+      "discountPrice": false
+    }
+  ]
+}

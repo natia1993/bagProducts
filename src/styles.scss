@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+*, *::after, *::before{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior: smooth;
+  
+}
+/* styles.css ან styles.scss - no-scroll კლასი */
+body.no-scroll {
+  overflow: hidden;
+    /* ამით გამორთავს სქროლვას მთელ გვერდზე */
+}
+body{
+  width:100%;
+}

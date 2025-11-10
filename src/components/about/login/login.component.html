@@ -1,0 +1,52 @@
+<section class="login-wrapper">
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate>
+
+    <!-- Close Button -->
+    <div class="close" (click)="closeLogin()" style="position: absolute; right: 60px; cursor:pointer">❌</div>
+
+    <!-- Email Input Field -->
+    <div class="mb-3">
+      <label for="email">Email</label>
+      <input 
+        type="email" 
+        id="email" 
+        [(ngModel)]="email1"
+        name="email" 
+        class="form-control" 
+        #email="ngModel" 
+        required 
+        email
+      />
+      <!-- Email Validation Messages -->
+      <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger">
+        <div *ngIf="email.errors?.['required']">Email is required.</div>
+        <div *ngIf="email.errors?.['email']">Please enter a valid email address.</div>
+      </div>
+    </div>
+
+    <!-- Password Input Field -->
+    <div class="mb-3">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        [(ngModel)]="password1"
+        name="password" 
+        class="form-control" 
+        #password="ngModel" 
+        required 
+        minlength="6" 
+        maxlength="10"
+      />
+      <!-- Password Validation Messages -->
+      <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-danger">
+        <div *ngIf="password.errors?.['required']">Password is required.</div>
+        <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters long.</div>
+        <div *ngIf="password.errors?.['maxlength']">Password cannot be longer than 10 characters.</div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">Log In</button>
+  </form>
+</section>

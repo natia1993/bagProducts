@@ -1,0 +1,27 @@
+
+<div  style=" width:400px; height:252px; overflow:scroll; position:absolute;  z-index:2000; background-color: white;" >
+  
+   <input 
+   type="text"
+     placeholder="Search" 
+     style="width:100%"
+      [(ngModel)]="value"
+       (keyup)="filterArray()">
+    <ul >
+        <div style="display:flex;flex-direction:column;gap:20px; position: absolute; top:50px; left:0;"> 
+      
+         @for(item of numbers; track $index ){
+         
+         <div style="display:flex; gap:10px; " (click)=" changeImage($index)" > 
+            <img  style="width:30px;height:18px" [src]="item.flag" [alt]="item.name">
+            <li> {{item.name}} {{item.code}}</li>
+      </div>
+   }
+     </div>
+         
+       
+       
+      
+      </ul>
+</div>
+

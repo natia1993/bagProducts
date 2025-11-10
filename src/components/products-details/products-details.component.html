@@ -1,0 +1,50 @@
+<section class="container" *ngIf="hideBag">
+  <!-- პროდუქტის ფოტო -->
+  <div class="card" style="width: 18rem;">
+    <img [src]="product.imgBag" class="card-img-top" alt="bag">
+  </div>
+
+  <!-- პროდუქტის ინფორმაცია -->
+  <div class="card" style="width: 18rem;">
+    <h1>I'm a product</h1>
+
+    <!-- ფასის ჩვენება -->
+    <span>{{ product.discountPrice ? '$14.25' : '$15.00' }}</span>
+
+    <!-- რაოდენობა -->
+    <label for="quantity">Quantity *</label>
+    <div class="quantity">
+      <i (click)="decreaseQuantity()" class="fa-solid fa-minus"></i>
+      {{ quantity }}
+      <i (click)="increaseQuantity()" class="fa-solid fa-plus"></i>
+    </div>
+
+    <!-- კალათაში დამატება -->
+    <button (click)="addToCart()">
+      {{ isAdded ? 'Close Cart' : 'Add to Cart' }}
+    </button>
+
+    <!-- დამატებითი ინფორმაცია -->
+    <div class="card-body">
+      <div class="info">
+        <h5 class="card-title">PRODUCT INFO</h5>
+        <div class="icons" (click)="toggleShow()">
+          <i *ngIf="!show" class="fa-solid fa-plus"></i>
+          <i *ngIf="show" class="fa-solid fa-minus"></i>
+        </div>
+      </div>
+
+      <p class="card-text" [ngClass]="{ 'show': show }">
+        I'm a product detail. I'm a great place to add more information
+        about your product such as sizing, material, care and cleaning
+        instructions. This is also a great space to write what makes this
+        product special and how your customers can benefit from this item.
+      </p>
+    </div>
+  </div>
+
+  <!-- კალათის კომპონენტი -->
+  <div *ngIf="isAdded" class="cart">
+    <app-add-cart  #cart [isAdded]="isAdded" (isAddedChange)="isAdded = $event"></app-add-cart>
+  </div>
+</section>

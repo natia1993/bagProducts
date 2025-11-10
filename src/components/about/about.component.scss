@@ -1,0 +1,61 @@
+.paragraph{
+  width:673px;
+  font-size:26px;
+}
+.mainParent {
+  display: flex;
+  flex-direction: column; /* თუ გინდა ელემენტები იყოს ვერტიკალურად */
+  justify-content: center; /* ჰორიზონტალურად ცენტრში */
+  align-items: center; /* ვერტიკალურად ცენტრში */
+  text-align: center; /* ტექსტი ცენტრში */
+  height: 80vh; /* მისაღები სიმაღლე, რათა ცენტრში განლაგდეს ეკრანზე */
+  margin-top:80px;
+  background-color: rgb(247, 246, 246);
+}
+@media (max-width: 480px){
+   .paragraph{
+      width:100%;
+       font-size:16px;
+       margin-top:20px;
+    }
+    .mainParent{
+      position:relative;
+      z-index:999;
+  
+    }
+}
+@media (min-width: 768px) and (max-width:1024px){
+   .paragraph{
+      width:100%;
+       font-size:16px;
+       margin-top:20px;
+    }
+    .mainParent{
+      position:relative;
+      z-index:999;
+      width:100%;
+     bottom:300px;
+     top:300px;
+     height: 70vh;;
+  
+    }
+}
+@media(min-width:1280px) and (max-width:1300px){
+  .mainParent{
+    position: relative;
+    top:300px;
+    height: 70vh;;
+  }
+}
+  @media ((min-width: 540px) and (max-width:768px)){
+       .paragraph{
+      width:100%;
+       font-size:16px;
+       margin-top:20px;
+    }
+    .mainParent{
+      position:relative;
+      z-index:999;
+       top:300px;
+    }
+  }

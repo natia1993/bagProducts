@@ -1,0 +1,137 @@
+.container{
+  display:flex;
+  justify-content: center;
+  position: relative;
+  height:80h;
+  padding-top: 10%;
+  
+  img{
+    width:350px;
+    position: absolute;
+    left:-50px;
+    height:350px;
+  }
+  .card-text {
+  visibility: hidden;  /* დამალული */
+ 
+}
+
+.card-text.show {
+  visibility: visible;  /* ჩანს */
+}
+ .quantity {
+  width: 80px;
+  height: 40px;
+  border: 1px solid black;
+  display: flex;            /* გამოიყენეთ Flexbox */
+  justify-content: space-between; /* აიქონები განაწილდება ერთი შორიდან მეორე შორამდე */
+  align-items: center;      /* აიქონები და ტექსტი იქნება ცენტრში ვერტიკალურად */
+  padding: 0 10px;  
+  i{
+   cursor:pointer;
+   font-size: 12px;;   
+  }     /* ელემენტებს შორის სივრცის დამატება (optional) */
+}
+  .card{
+    border:none;
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+    h1{
+      font-size:30px;
+      font-weight: 700;
+ 
+    }
+    .info{
+      display:flex;
+      justify-content: space-between;
+      border-bottom: 1px solid black;
+    }
+    span{
+       font-size:20px;
+       font-weight:700;
+
+    }
+    label{
+      font-size:15px;
+      font-weight:700
+    }
+    input{
+      width:100px;
+    }
+    button{
+      background-color: rgb(10, 117, 178);
+      border:none;
+      color:white;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      margin-top:20px;
+    }
+    button:hover{
+      background-color: rgb(136, 202, 240);
+    }
+    .icons i {
+      cursor:pointer
+    }
+  
+  }
+}
+.cart{
+  position:fixed;
+  right:0px;;
+  width:30vw;
+  background-color: white;
+  height:100vh;
+  top:0;
+  z-index:1000;
+}
+@media (max-width:480px){
+  img{
+    width:250px!important;
+    height:250px!important;
+   
+  }
+  .card-img-top{
+    width:250px!important;
+    height:250px!important;
+  }
+  .card{
+   width:50%;
+   top:130px;
+  
+  }
+  button{
+    width:100px!important;
+  }
+  h5{
+    font-size:18px;
+  
+  }
+  .info{
+    margin-left:-20px;
+  }
+  .card-text.show{
+    margin-left:-20px;
+  }
+}
+@media (min-width:481px) and (max-width:768px){
+ 
+ .card{
+  top:130px!important
+ }
+  button{
+    width:100px!important;
+  }
+   .info{
+    margin-left:-20px;
+  }
+  h5{
+    font-size:18px;
+  
+  }
+}
+@media (min-width:769px) and (max-width:1280px){
+.card{
+  top:100px!important
+ }
+}

@@ -1,0 +1,33 @@
+.icons {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  /* აიქონები ბოლოში განთავსდება */
+  left: 95%;  /* განლაგება ცენტრში */
+top:50%;
+gap:20px;
+
+  /* ზუსტად ცენტრში აყენებს */
+  align-items: center;  /* აიქონები horizontally ცენტრში */
+  justify-content: flex-end;  /* აიქონები vertically ბოლოში */
+  padding: 10px 0; /* საჭიროების მიხედვით padding-ი */
+  z-index:999;
+}
+@media (max-width: 480px) {
+ .icons {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  /* აიქონები ბოლოში განთავსდება */
+  left: 95%;  /* განლაგება ცენტრში */
+top:50%;
+gap:20px;
+
+  /* ზუსტად ცენტრში აყენებს */
+  align-items: center;  /* აიქონები horizontally ცენტრში */
+  justify-content: flex-end;  /* აიქონები vertically ბოლოში */
+ /* საჭიროების მიხედვით padding-ი */
+  z-index:999;
+
+}
+}
