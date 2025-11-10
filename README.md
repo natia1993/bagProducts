@@ -1,59 +1,22 @@
-# ShopProducts
+# Shop Products
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+This is a 5-page **Angular** web application that allows users to manage a shopping cart, with features like adding/removing items and filtering. The project is responsive and includes form validation for phone numbers and input fields.
 
-## Development server
+### Key Features:
+- **Shopping Cart**: Users can add and remove items from the cart.
+- **Filtering**: Items in the cart can be filtered based on colors
+- **Form Validation**: 
+  - Validates phone numbers.
+  - Validates input fields (like required fields, email, etc.).
+- **Responsive Design**: The project is fully responsive and works well on both desktop and mobile devices.
+- **5-Page Structure**: The application consists of 5 pages, each providing different functionality.
 
-To start a local development server, run:
+Technologies Used:
 
-```bash
-ng serve
-```
+Angular: Used for building the frontend of the application.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+CSS/HTML: For styling and structuring the web pages.
 
-## Code scaffolding
+Responsive Layout: Ensured that the app is fully responsive across different screen sizes.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+EmailJS: Used to send form data (e.g., user email and subscription status) via email upon successful form submission.
